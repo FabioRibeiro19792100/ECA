@@ -58,6 +58,34 @@ a {
   backdrop-filter: blur(10px);
 }
 
+.language-toggle {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.language-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.language-toggle button.active {
+  background: var(--accent-deep);
+  color: #fff;
+}
+
 .eyebrow {
   font-size: 12px;
   letter-spacing: 0.16em;
@@ -212,6 +240,8 @@ a {
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  line-height: 1.2;
+  white-space: normal;
 }
 
 .pill.high {
@@ -361,6 +391,17 @@ li + li {
   margin-top: 34px;
   color: var(--muted);
   font-size: 13px;
+}
+
+.tag-title {
+  display: grid;
+  gap: 10px;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.tag-title h4 {
+  margin: 0;
 }
 
 .checklist-list {
