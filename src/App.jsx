@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 const content = {
   pt: {
     nav: {
+      executive: "Análise executiva",
+      adaptation: "Plano de adaptação",
       overview: "Visão geral",
       legal: "Leitura da lei",
-      matrix: "Matriz por iniciativa",
-      gaps: "Gaps críticos",
-      plan: "Plano de ação",
-      checklist: "Checklist"
+      matrix: "Impacto da lei nas frentes do projeto",
+      gaps: "Temas de maior sensibilidade regulatória",
+      todo: "To-do list",
+      checklist: "Recomendações práticas"
     },
     sidebar: {
       eyebrow: "ECA Digital",
@@ -119,7 +121,7 @@ const content = {
       }
     ],
     matrixSection: {
-      title: "Matriz por iniciativa",
+      title: "Impacto da lei nas frentes do projeto",
       description:
         "Aplicação preliminar da lei ao que o projeto contém hoje, sem inferir frentes além da descrição fornecida e sem tratar a leitura como auditoria operacional."
     },
@@ -381,33 +383,179 @@ const content = {
         text: "É preciso sair de uma lógica informal e definir como o projeto diferencia públicos e quando o responsável precisa participar, consentir ou acompanhar."
       }
     ],
-    planSection: {
-      title: "Plano de ação",
+    todoSection: {
+      title: "To-do list operacional",
       description:
-        "Sequência pragmática para converter a análise em trilha de adequação."
+        "Ações curtas para distribuir no time com base no funcionamento atual do projeto. A ideia aqui é reduzir risco regulatório sem travar a operação nem criar fricção desnecessária."
     },
-    plan: [
+    todoGroups: [
       {
-        title: "Mapear e congelar risco",
-        text: "Nomear owner, inventariar superfícies, mapear dados e pausar funcionalidades sociais sem regra clara de moderação e denúncia."
+        title: "1. Cadastro e elegibilidade",
+        owner: "Produto + Tech + Ops",
+        when: "Prioridade imediata",
+        why:
+          "Porque a maior parte da incidência da lei começa na entrada do adolescente, na clareza da faixa etária e no vínculo mínimo com responsável.",
+        items: [
+          "Mapear exatamente quais campos são coletados no cadastro inicial.",
+          "Separar os três caminhos do funil: trilha, jam e evento presencial.",
+          "Trocar o bloco 'Você é' para uma lógica operacional: adolescente de 13 a 18, responsável ou educador.",
+          "Quando o usuário marcar que tem entre 13 e 18 anos, abrir nome e contato do responsável.",
+          "Inserir confirmação explícita de idade no cadastro e bloquear continuidade fora da faixa definida.",
+          "Criar status de cadastro provisório até validação mínima do participante.",
+          "Definir em quais jornadas a participação do adolescente só se torna válida após comunicação ao responsável."
+        ]
       },
       {
-        title: "Fechar controles mínimos",
-        text: "Publicar aviso de privacidade, política de segurança, fluxo de idade e regras para uso de imagem, entregas, denúncia e incidentes."
+        title: "2. Responsáveis e consentimento leve",
+        owner: "Produto + Conteúdo + Ops",
+        when: "Antes do próximo evento presencial",
+        why:
+          "Porque hoje existe comunicação com responsáveis, mas não há ainda um mecanismo explícito e padronizado de validação da participação.",
+        items: [
+          "Adicionar coleta de e-mail ou WhatsApp do responsável no cadastro de adolescentes.",
+          "Enviar comunicação automática ao responsável explicando o que é a Expedição e o que o jovem fará no Roblox Studio.",
+          "Criar uma confirmação simples do responsável para participação em trilhas e jams, sem transformar o fluxo em contrato longo.",
+          "Manter para eventos presenciais a regra de participação acompanhada por responsável.",
+          "Padronizar o texto que explica risco, objetivos pedagógicos e canais de contato.",
+          "Inserir no cadastro o aviso de que o responsável poderá ser contatado para validar a participação."
+        ]
       },
       {
-        title: "Revisar produto e experiência",
-        text: "Auditar plugin, comunidade, experiências em Roblox e game jams sob as lentes de minimização, segurança, bem-estar e governança."
+        title: "3. Termos, avisos e política mínima",
+        owner: "Ops + Jurídico terceirizado + Conteúdo",
+        when: "Em até 2 semanas",
+        why:
+          "Porque o projeto já tem descrição operacional, mas ainda não transformou isso em aviso, termo e regra pública com valor de resguardo.",
+        items: [
+          "Publicar aviso de privacidade específico da Expedição Roblox.",
+          "Criar termo curto de participação para trilhas, jams e eventos.",
+          "Criar página simples de segurança e convivência do programa.",
+          "Explicar no portal que a operação ocorre em ambiente de criação, não em espaço livre de jogo ou chat.",
+          "Deixar visível onde falar com a equipe por WhatsApp, e-mail ou telefone."
+        ]
       },
       {
-        title: "Formalizar prova de compliance",
-        text: "Produzir assessment de risco, RIPD, revisão contratual com parceiros e trilha de evidência para consentimento, denúncias e incidentes."
+        title: "4. Plugin, telemetria e evidências",
+        owner: "Tech + Pedagógico",
+        when: "Em paralelo",
+        why:
+          "Porque o plugin coleta identidade Roblox, passos, erro/acerto e badges, então a finalidade e a retenção desses dados precisam ficar claras.",
+        items: [
+          "Listar quais eventos o plugin registra hoje: identidade Roblox, passo concluído, progresso, erro/acerto, tipo de interação e badge.",
+          "Eliminar qualquer coleta que não seja necessária para evidência pedagógica ou operação.",
+          "Documentar a finalidade de cada dado do plugin em uma planilha interna.",
+          "Inserir no plugin um atalho visível para ajuda ou contato com a equipe.",
+          "Registrar internamente que badges e pontuação têm função de evidência, não de competição ou monetização.",
+          "Definir prazo de retenção para histórico de passos, erros/acertos e badges."
+        ]
+      },
+      {
+        title: "5. Jams, publicação e revisão de conteúdo",
+        owner: "Pedagógico + Ops + Tech",
+        when: "Antes da próxima jam",
+        why:
+          "Porque a jam aumenta risco de publicação, visibilidade pública e interação, exigindo critérios explícitos antes do destaque.",
+        items: [
+          "Criar regulamento curto da jam com tema permitido e exemplos de conteúdo proibido.",
+          "Prever revisão interna antes de destacar publicamente projetos criados por adolescentes.",
+          "Criar checklist de conteúdo para evitar armas, sexualização, monetização inadequada ou mecânicas incompatíveis com a proposta.",
+          "Definir como um projeto pode ser retirado do destaque e quem toma essa decisão.",
+          "Informar ao participante, em linguagem simples, como contestar uma remoção ou pedir ajuda.",
+          "Definir se a jam exigirá publicação no Roblox para todos os participantes ou apenas para selecionados."
+        ]
+      },
+      {
+        title: "6. Comunidade, Discord, contato e denúncia",
+        owner: "Ops + Atendimento + Tech",
+        when: "Alta atenção",
+        why:
+          "Porque a camada social e especialmente o Discord concentram o maior risco de contato impróprio, denúncia e moderação.",
+        items: [
+          "Decidir oficialmente se o Discord será apenas canal operacional da jam ou comunidade contínua.",
+          "Se houver Discord, usar servidor oficial único e evitar grupos paralelos informais.",
+          "Se houver comunidade, nomear moderador responsável e frequência mínima de monitoramento.",
+          "Publicar regras de convivência logo na entrada do Discord.",
+          "Evitar contato 1:1 entre organização adulta e adolescentes fora dos canais oficiais.",
+          "Criar um canal claro de denúncia no portal e, se possível, também no plugin.",
+          "Definir um fluxo interno simples para registrar denúncia, responder, escalar e encerrar caso.",
+          "Treinar equipe de atendimento para reconhecer assédio, contato impróprio, exposição e pedidos de ajuda."
+        ]
+      },
+      {
+        title: "7. Eventos presenciais",
+        owner: "Ops + Atendimento + Produção",
+        when: "Antes do próximo evento",
+        why:
+          "Porque o presencial já exige responsável acompanhando e precisa refletir isso em protocolo, comunicação e resposta a incidente.",
+        items: [
+          "Padronizar a checagem de responsável acompanhando o jovem no local.",
+          "Revisar autorização de imagem e uso de registros do evento.",
+          "Preparar um script curto para equipe explicar o projeto e os canais de suporte às famílias.",
+          "Garantir coerência entre o que é prometido no portal e o que acontece presencialmente.",
+          "Definir quem aciona a equipe central em caso de incidente com menor durante o evento."
+        ]
+      },
+      {
+        title: "8. Governança e prova de execução",
+        owner: "Liderança + Ops + Tech",
+        when: "Em até 30 dias",
+        why:
+          "Porque sem owner, registro e evidência interna a adaptação fica dependente de prática informal e difícil de demonstrar.",
+        items: [
+          "Nomear um owner formal do tema dentro da Mastertech.",
+          "Criar uma planilha central com dados coletados, termos publicados, responsáveis e canais ativos.",
+          "Documentar quem decide sobre conteúdo, retirada, consentimento e incidentes.",
+          "Guardar evidência das comunicações com responsáveis e das regras publicadas.",
+          "Preparar uma versão enxuta de assessment de risco para usar internamente e com parceiros."
+        ]
+      }
+    ],
+    implementationSection: {
+      title: "Decisões recomendadas de implementação",
+      description:
+        "Sugestões diretas para adaptar o fluxo sem aumentar demais a fricção. Não substituem revisão jurídica, mas ajudam a decidir o que mudar primeiro."
+    },
+    implementationCards: [
+      {
+        title: "Cadastro",
+        points: [
+          "Manter nome e e-mail, mas tornar o bloco de perfil mais preciso.",
+          "Se o usuário for adolescente, pedir também contato do responsável.",
+          "Mostrar aviso curto antes do envio explicando que o responsável poderá ser contatado.",
+          "Evitar termo longo na primeira tela; usar aviso curto com link para política."
+        ]
+      },
+      {
+        title: "Plugin",
+        points: [
+          "Tratar identidade Roblox e histórico de passos como dado educacional monitorado.",
+          "Documentar finalidade de erro/acerto e progresso como evidência de aprendizagem.",
+          "Inserir botão simples de ajuda ou contato dentro da interface do plugin.",
+          "Evitar qualquer expansão futura de telemetria sem justificar a finalidade."
+        ]
+      },
+      {
+        title: "Badges",
+        points: [
+          "Descrever badges como reconhecimento de conclusão e não como recompensa competitiva.",
+          "Evitar linguagem de ranking, streak, escassez ou prêmio acumulável.",
+          "Manter os badges restritos ao ambiente da experiência, sem valor econômico ou resgate."
+        ]
+      },
+      {
+        title: "Discord para jam",
+        points: [
+          "Usar o Discord mais como canal oficial de coordenação do que como comunidade aberta.",
+          "Separar canal de anúncio, canal de suporte e canal de convivência.",
+          "Tornar a moderação visível e o canal de denúncia fácil de achar.",
+          "Evitar DM como prática de operação entre equipe e adolescente."
+        ]
       }
     ],
     checklistSection: {
-      title: "Checklist",
+      title: "Checklist de validação",
       description:
-        "Itens explicados para usar em reunião com produto, jurídico, operação e tecnologia sem depender de leitura jurídica prévia."
+        "Lista curta para verificar se as medidas mínimas de adaptação já foram implementadas."
     },
     checklist: [
       {
@@ -561,17 +709,75 @@ const content = {
         ]
       }
     ],
+    validationChecklist: [
+      {
+        title: "Cadastro e responsável",
+        items: [
+          "O formulário diferencia adolescente, responsável e educador.",
+          "O cadastro do adolescente coleta contato do responsável.",
+          "Existe aviso de que o responsável poderá ser contatado.",
+          "A participação presencial exige responsável acompanhando."
+        ]
+      },
+      {
+        title: "Termos e transparência",
+        items: [
+          "Existe aviso de privacidade específico da Expedição Roblox.",
+          "Existe termo curto de participação para trilhas, jams e eventos.",
+          "Os canais de suporte estão visíveis no portal.",
+          "Há explicação clara de que o ambiente é de criação e aprendizagem."
+        ]
+      },
+      {
+        title: "Plugin e dados",
+        items: [
+          "Os eventos coletados pelo plugin estão mapeados.",
+          "Cada dado do plugin tem finalidade documentada.",
+          "Há prazo de retenção definido para progresso e badges.",
+          "O plugin oferece um caminho simples para ajuda ou contato."
+        ]
+      },
+      {
+        title: "Jams e publicação",
+        items: [
+          "A jam possui regulamento específico.",
+          "Projetos passam por revisão antes de destaque público.",
+          "Há critérios explícitos para remoção de conteúdo.",
+          "O participante sabe como pedir ajuda ou contestar uma decisão."
+        ]
+      },
+      {
+        title: "Comunidade e Discord",
+        items: [
+          "Está claro se o Discord é coordenação ou comunidade.",
+          "Existe servidor oficial único com regras visíveis.",
+          "Há moderação nomeada e rotina de monitoramento.",
+          "Existe canal de denúncia no servidor ou no portal."
+        ]
+      },
+      {
+        title: "Governança",
+        items: [
+          "Existe owner formal do tema dentro da Mastertech.",
+          "Há planilha central com dados, termos, responsáveis e canais.",
+          "Existe fluxo interno para incidente, retirada e escalonamento.",
+          "Há assessment de risco enxuto ou documento equivalente."
+        ]
+      }
+    ],
     appFooter:
       "App local em React + Vite. Para compartilhar, rode o servidor local ou publique o build estático em um host interno."
   },
   en: {
     nav: {
+      executive: "Executive analysis",
+      adaptation: "Adaptation plan",
       overview: "Overview",
       legal: "Legal reading",
-      matrix: "Initiative matrix",
-      gaps: "Critical gaps",
-      plan: "Action plan",
-      checklist: "Checklist"
+      matrix: "Impact of the law across the project fronts",
+      gaps: "Highest regulatory sensitivity themes",
+      todo: "To-do list",
+      checklist: "Practical recommendations"
     },
     sidebar: {
       eyebrow: "Digital Youth Law",
@@ -683,7 +889,7 @@ const content = {
       }
     ],
     matrixSection: {
-      title: "Initiative matrix",
+      title: "Impact of the law across the project fronts",
       description:
         "Preliminary application of the law to what the project currently contains, without inferring fronts beyond the description provided and without treating this reading as an implementation audit."
     },
@@ -945,33 +1151,179 @@ const content = {
         text: "The project needs to move beyond an informal logic and define how it distinguishes audiences and when a guardian must participate, consent, or monitor."
       }
     ],
-    planSection: {
-      title: "Action plan",
+    todoSection: {
+      title: "Operational to-do list",
       description:
-        "A pragmatic sequence to convert the analysis into an adaptation track."
+        "Short actions that can be distributed across the team based on the current operating model. The goal is to reduce regulatory risk without freezing the product or adding unnecessary friction."
     },
-    plan: [
+    todoGroups: [
       {
-        title: "Map and freeze risk",
-        text: "Appoint an owner, inventory surfaces, map data flows, and pause social features that lack clear moderation and reporting rules."
+        title: "1. Signup and eligibility",
+        owner: "Product + Tech + Ops",
+        when: "Immediate priority",
+        why:
+          "Because most of the law's practical incidence starts at intake, in age clarity and the minimum link to a guardian.",
+        items: [
+          "Map exactly which fields are collected in the initial signup flow.",
+          "Separate the three funnel paths: learning track, jam, and in-person event.",
+          "Replace the current profile block with an operational logic: adolescent aged 13 to 18, guardian, or educator.",
+          "When the user marks that they are between 13 and 18, open guardian name and contact fields.",
+          "Add explicit age confirmation and block continuation outside the intended range.",
+          "Create a provisional signup status until minimum validation is completed.",
+          "Define in which journeys adolescent participation only becomes valid after guardian communication."
+        ]
       },
       {
-        title: "Close the minimum controls",
-        text: "Publish the privacy notice, safety policy, age flow, and rules for image use, submissions, reporting, and incidents."
+        title: "2. Guardians and lightweight consent",
+        owner: "Product + Content + Ops",
+        when: "Before the next in-person event",
+        why:
+          "Because there is communication with guardians today, but not yet an explicit and standardized participation validation mechanism.",
+        items: [
+          "Add guardian email or WhatsApp collection for adolescent registrations.",
+          "Send an automatic message to guardians explaining what Expedição is and what the young participant will do in Roblox Studio.",
+          "Create a simple guardian confirmation for participation in tracks and jams without turning the flow into a long legal contract.",
+          "Keep the rule that in-person events require the young participant to be accompanied by a guardian.",
+          "Standardize language explaining risk, pedagogical goals, and contact channels.",
+          "Add a notice in the signup flow explaining that the guardian may be contacted to validate participation."
+        ]
       },
       {
-        title: "Review product and experience",
-        text: "Audit the plugin, community, Roblox experiences, and game jams through the lenses of minimization, safety, well-being, and governance."
+        title: "3. Terms, notices, and minimum policy layer",
+        owner: "Ops + External legal + Content",
+        when: "Within 2 weeks",
+        why:
+          "Because the project already has an operational description, but has not yet translated it into public notices, terms, and protective rules.",
+        items: [
+          "Publish a project-specific privacy notice.",
+          "Create a short participation terms page for tracks, jams, and events.",
+          "Create a simple safety and conduct page for the program.",
+          "Explain on the portal that the operation happens in a creation environment, not an open-ended gameplay or chat space.",
+          "Make support channels visible on the portal."
+        ]
       },
       {
-        title: "Formalize proof of compliance",
-        text: "Produce a risk assessment, data protection impact report, partner contract review, and evidence trail for consent, reporting, and incidents."
+        title: "4. Plugin, telemetry, and learning evidence",
+        owner: "Tech + Pedagogy",
+        when: "In parallel",
+        why:
+          "Because the plugin collects Roblox identity, steps, success/error, and badges, so purpose and retention need to be explicit.",
+        items: [
+          "List which events the plugin currently records: Roblox identity, completed step, progress, success/error, interaction type, and badge.",
+          "Remove any collection that is not necessary for pedagogical evidence or operations.",
+          "Document the purpose of each plugin data point in an internal sheet.",
+          "Add a visible help/contact shortcut inside the plugin.",
+          "Document internally that badges and scoring support evidence of learning, not competition or monetization.",
+          "Define retention period for step history, success/error logs, and badges."
+        ]
+      },
+      {
+        title: "5. Jams, publishing, and content review",
+        owner: "Pedagogy + Ops + Tech",
+        when: "Before the next jam",
+        why:
+          "Because jams increase publication, public visibility, and interaction risk, requiring explicit criteria before featuring.",
+        items: [
+          "Create short jam rules with permitted themes and examples of prohibited content.",
+          "Require internal review before publicly featuring projects created by adolescents.",
+          "Create a review checklist to avoid weapons, sexualization, improper monetization, or incompatible mechanics.",
+          "Define how a project may be removed from public featuring and who decides.",
+          "Inform participants in simple language how to question a removal or ask for help.",
+          "Define whether publishing to Roblox is mandatory for all participants or only for selected cases."
+        ]
+      },
+      {
+        title: "6. Community, Discord, contact, and reporting",
+        owner: "Ops + Support + Tech",
+        when: "High attention",
+        why:
+          "Because the social layer, especially Discord, concentrates the highest risk around inappropriate contact, reporting, and moderation.",
+        items: [
+          "Officially decide whether Discord will be only a jam operations channel or an ongoing community space.",
+          "If Discord exists, use one official server and avoid parallel informal groups.",
+          "If community channels exist, appoint a moderator and a minimum monitoring frequency.",
+          "Publish conduct rules at the Discord entry point.",
+          "Avoid 1:1 contact between adult staff and adolescents outside official channels.",
+          "Create a clear reporting channel on the portal and, if possible, inside the plugin.",
+          "Define a simple internal flow to log, respond to, escalate, and close a report.",
+          "Train the support team to recognize harassment, inappropriate contact, exposure, and help requests."
+        ]
+      },
+      {
+        title: "7. In-person events",
+        owner: "Ops + Support + Production",
+        when: "Before the next event",
+        why:
+          "Because the offline experience already requires guardian presence and needs that reflected in protocol, communication, and incident response.",
+        items: [
+          "Standardize guardian check-in for young participants.",
+          "Review image authorization and use of event recordings.",
+          "Prepare a short script for staff to explain the project and support channels to families.",
+          "Ensure consistency between portal promises and on-site execution.",
+          "Define who escalates incidents involving minors during the event."
+        ]
+      },
+      {
+        title: "8. Governance and proof of execution",
+        owner: "Leadership + Ops + Tech",
+        when: "Within 30 days",
+        why:
+          "Because without an owner, records, and internal evidence, adaptation remains informal and hard to demonstrate.",
+        items: [
+          "Nominate a formal owner for the topic inside Mastertech.",
+          "Create a central sheet with collected data, published terms, responsible teams, and active channels.",
+          "Document who decides on content, removal, consent, and incidents.",
+          "Retain evidence of guardian communications and published rules.",
+          "Prepare a lightweight internal risk assessment for team and partner use."
+        ]
+      }
+    ],
+    implementationSection: {
+      title: "Recommended implementation decisions",
+      description:
+        "Direct suggestions to adapt the flow without adding too much friction. They do not replace legal review, but they help define what should change first."
+    },
+    implementationCards: [
+      {
+        title: "Signup",
+        points: [
+          "Keep name and email, but make the profile block more precise.",
+          "If the user is an adolescent, also collect guardian contact.",
+          "Show a short notice before submission explaining that the guardian may be contacted.",
+          "Avoid a long legal text on the first screen; use a short notice with a link to policy."
+        ]
+      },
+      {
+        title: "Plugin",
+        points: [
+          "Treat Roblox identity and step history as monitored educational data.",
+          "Document the purpose of success/error and progress as evidence of learning.",
+          "Add a simple help or contact button inside the plugin interface.",
+          "Avoid future telemetry expansion without a stated purpose."
+        ]
+      },
+      {
+        title: "Badges",
+        points: [
+          "Describe badges as completion recognition, not competitive rewards.",
+          "Avoid ranking, streak, scarcity, or prize language.",
+          "Keep badges restricted to the experience environment, with no economic value or redemption."
+        ]
+      },
+      {
+        title: "Discord for jams",
+        points: [
+          "Use Discord more as an official coordination channel than as an open-ended community.",
+          "Separate announcement, support, and social channels.",
+          "Make moderation visible and the reporting channel easy to find.",
+          "Avoid DMs as a default operating practice between staff and adolescents."
+        ]
       }
     ],
     checklistSection: {
-      title: "Checklist",
+      title: "Validation checklist",
       description:
-        "Explained items for meetings with product, legal, operations, and technology teams without requiring prior legal reading."
+        "Short list to verify whether the minimum adaptation measures have already been implemented."
     },
     checklist: [
       {
@@ -1125,6 +1477,62 @@ const content = {
         ]
       }
     ],
+    validationChecklist: [
+      {
+        title: "Signup and guardians",
+        items: [
+          "The form distinguishes adolescent, guardian, and educator.",
+          "Adolescent signup collects guardian contact.",
+          "There is a notice that the guardian may be contacted.",
+          "In-person participation requires a guardian to be present."
+        ]
+      },
+      {
+        title: "Terms and transparency",
+        items: [
+          "There is a project-specific privacy notice.",
+          "There are short participation terms for tracks, jams, and events.",
+          "Support channels are visible on the portal.",
+          "The portal clearly explains that this is a creation and learning environment."
+        ]
+      },
+      {
+        title: "Plugin and data",
+        items: [
+          "Plugin-collected events are mapped.",
+          "Each plugin data point has a documented purpose.",
+          "Retention is defined for progress and badges.",
+          "The plugin offers a simple help or contact path."
+        ]
+      },
+      {
+        title: "Jams and publishing",
+        items: [
+          "The jam has a specific rules page.",
+          "Projects are reviewed before public featuring.",
+          "There are explicit criteria for content removal.",
+          "Participants know how to ask for help or challenge a decision."
+        ]
+      },
+      {
+        title: "Community and Discord",
+        items: [
+          "It is clear whether Discord is coordination or community.",
+          "There is one official server with visible rules.",
+          "Moderation is assigned and monitored.",
+          "There is a reporting channel in the server or portal."
+        ]
+      },
+      {
+        title: "Governance",
+        items: [
+          "There is a formal owner for the topic inside Mastertech.",
+          "There is a central sheet with data, terms, owners, and channels.",
+          "There is an internal flow for incidents, removals, and escalation.",
+          "There is a lightweight risk assessment or equivalent document."
+        ]
+      }
+    ],
     appFooter:
       "Local React + Vite app. To share it, run the local server or publish the static build on an internal host."
   }
@@ -1132,7 +1540,48 @@ const content = {
 
 function App() {
   const [lang, setLang] = useState("pt");
+  const [page, setPage] = useState("executive");
+  const [frontFilter, setFrontFilter] = useState("all");
+  const [ownerFilter, setOwnerFilter] = useState("all");
   const t = content[lang];
+
+  const todoRows = useMemo(
+    () =>
+      t.todoGroups.flatMap((group) =>
+        group.items.map((item) => ({
+          front: group.title,
+          action: item,
+          owner: group.owner,
+          timeline: group.when
+        }))
+      ),
+    [t.todoGroups]
+  );
+
+  const frontOptions = useMemo(
+    () => ["all", ...Array.from(new Set(todoRows.map((row) => row.front)))],
+    [todoRows]
+  );
+
+  const ownerOptions = useMemo(
+    () => ["all", ...Array.from(new Set(todoRows.map((row) => row.owner)))],
+    [todoRows]
+  );
+
+  const filteredTodoGroups = useMemo(
+    () =>
+      t.todoGroups
+        .map((group) => ({
+          ...group,
+          items: group.items.filter(() => {
+            const frontMatches = frontFilter === "all" || group.title === frontFilter;
+            const ownerMatches = ownerFilter === "all" || group.owner === ownerFilter;
+            return frontMatches && ownerMatches;
+          })
+        }))
+        .filter((group) => group.items.length > 0),
+    [frontFilter, ownerFilter, t.todoGroups]
+  );
 
   return (
     <div className="shell">
@@ -1162,19 +1611,45 @@ function App() {
         </h1>
         <p>{t.sidebar.description}</p>
 
+        <div className="page-switcher">
+          <button
+            type="button"
+            className={page === "executive" ? "page-toggle active" : "page-toggle"}
+            onClick={() => setPage("executive")}
+          >
+            {t.nav.executive}
+          </button>
+          <button
+            type="button"
+            className={page === "adaptation" ? "page-toggle active" : "page-toggle"}
+            onClick={() => setPage("adaptation")}
+          >
+            {t.nav.adaptation}
+          </button>
+        </div>
+
         <nav className="nav">
-          <a href="#visao-geral">{t.nav.overview}</a>
-          <a href="#leitura-lei">{t.nav.legal}</a>
-          <a href="#matriz">{t.nav.matrix}</a>
-          <a href="#gaps">{t.nav.gaps}</a>
-          <a href="#plano">{t.nav.plan}</a>
-          <a href="#checklist">{t.nav.checklist}</a>
+          {page === "executive" ? (
+            <>
+              <a href="#visao-geral">{t.nav.overview}</a>
+              <a href="#leitura-lei">{t.nav.legal}</a>
+              <a href="#gaps">{t.nav.gaps}</a>
+              <a href="#matriz">{t.nav.matrix}</a>
+              <a href="#checklist">{t.implementationSection.title}</a>
+            </>
+          ) : (
+            <>
+              <a href="#todo">{t.todoSection.title}</a>
+            </>
+          )}
         </nav>
 
         <p className="footer">{t.sidebar.footer}</p>
       </aside>
 
       <main className="main">
+        {page === "executive" ? (
+          <>
         <section className="hero" id="visao-geral">
           <p className="eyebrow">{t.hero.eyebrow}</p>
           <h2>{t.hero.title}</h2>
@@ -1226,6 +1701,25 @@ function App() {
                 <p className="article-tag">{item.articles}</p>
                 <h4>{item.title}</h4>
                 <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section section-framed" id="gaps">
+          <div className="section-head">
+            <h3>{t.gapsSection.title}</h3>
+            <p>{t.gapsSection.description}</p>
+          </div>
+
+          <div className="grid cols-3">
+            {t.gaps.map((gap) => (
+              <article className="card" key={gap.title}>
+                <div className="tag-title">
+                  <span className={`pill ${gap.tone}`}>{gap.tag}</span>
+                  <h4>{gap.title}</h4>
+                </div>
+                <p>{gap.text}</p>
               </article>
             ))}
           </div>
@@ -1283,57 +1777,21 @@ function App() {
           </div>
         </section>
 
-        <section className="section section-framed" id="gaps">
-          <div className="section-head">
-            <h3>{t.gapsSection.title}</h3>
-            <p>{t.gapsSection.description}</p>
-          </div>
-
-          <div className="grid cols-3">
-            {t.gaps.map((gap) => (
-              <article className="card" key={gap.title}>
-                <div className="tag-title">
-                  <span className={`pill ${gap.tone}`}>{gap.tag}</span>
-                  <h4>{gap.title}</h4>
-                </div>
-                <p>{gap.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section section-framed" id="plano">
-          <div className="section-head">
-            <h3>{t.planSection.title}</h3>
-            <p>{t.planSection.description}</p>
-          </div>
-
-          <div className="timeline">
-            {t.plan.map((item) => (
-              <article className="step" key={item.title}>
-                <h4>{item.title}</h4>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section className="section section-framed" id="checklist">
           <div className="section-head">
-            <h3>{t.checklistSection.title}</h3>
-            <p>{t.checklistSection.description}</p>
+            <h3>{t.implementationSection.title}</h3>
+            <p>{t.implementationSection.description}</p>
           </div>
 
-          <div className="grid cols-3">
-            {t.checklist.map((group) => (
-              <article className="card" key={group.title}>
-                <h4>{group.title}</h4>
-                <ul className="checklist-list">
-                  {group.items.map((item) => (
-                    <li key={item.lead}>
-                      <strong>{item.lead}</strong>
-                      <span>{item.detail}</span>
-                    </li>
+          <div className="recommendation-stack">
+            {t.implementationCards.map((card) => (
+              <article className="recommendation-row" key={card.title}>
+                <div className="recommendation-title">
+                  <h4>{card.title}</h4>
+                </div>
+                <ul className="recommendation-points">
+                  {card.points.map((point) => (
+                    <li key={point}>{point}</li>
                   ))}
                 </ul>
               </article>
@@ -1342,6 +1800,90 @@ function App() {
         </section>
 
         <p className="footer">{t.appFooter}</p>
+          </>
+        ) : (
+          <>
+            <section className="hero" id="todo">
+              <p className="eyebrow">{t.nav.adaptation}</p>
+              <h2>{t.todoSection.title}</h2>
+              <p>{t.todoSection.description}</p>
+            </section>
+
+            <section className="section section-framed">
+              <div className="todo-toolbar">
+                <label className="filter-field">
+                  <span>{lang === "pt" ? "Filtrar por frente" : "Filter by front"}</span>
+                  <select
+                    value={frontFilter}
+                    onChange={(event) => setFrontFilter(event.target.value)}
+                  >
+                    <option value="all">
+                      {lang === "pt" ? "Todas" : "All"}
+                    </option>
+                    {frontOptions
+                      .filter((option) => option !== "all")
+                      .map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+
+                <label className="filter-field">
+                  <span>{lang === "pt" ? "Filtrar por owner" : "Filter by owner"}</span>
+                  <select
+                    value={ownerFilter}
+                    onChange={(event) => setOwnerFilter(event.target.value)}
+                  >
+                    <option value="all">
+                      {lang === "pt" ? "Todos" : "All"}
+                    </option>
+                    {ownerOptions
+                      .filter((option) => option !== "all")
+                      .map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+              </div>
+
+              <div className="todo-table">
+                {filteredTodoGroups.map((group) => (
+                  <div className="todo-group" key={group.title}>
+                    <div className="todo-group-head">
+                      <div>
+                        <h4>{group.title}</h4>
+                        <p>{group.why}</p>
+                      </div>
+                      <div className="todo-pills">
+                        <span className="meta-pill">{group.owner}</span>
+                        <span className="meta-pill">{group.when}</span>
+                      </div>
+                    </div>
+
+                    <div className="todo-subtable">
+                      <div className="todo-table-head">{lang === "pt" ? "Ação" : "Action"}</div>
+                      <div className="todo-table-head">Owner</div>
+                      <div className="todo-table-head">{lang === "pt" ? "Prazo" : "Timeline"}</div>
+                      {group.items.map((item) => (
+                        <div className="todo-table-row" key={`${group.title}-${item}`}>
+                          <div className="todo-table-cell">{item}</div>
+                          <div className="todo-table-cell">{group.owner}</div>
+                          <div className="todo-table-cell">{group.when}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <p className="footer">{t.appFooter}</p>
+          </>
+        )}
       </main>
     </div>
   );

@@ -111,7 +111,7 @@ a {
 .nav {
   display: grid;
   gap: 8px;
-  margin-top: 26px;
+  margin-top: 16px;
 }
 
 .nav a {
@@ -126,6 +126,33 @@ a {
 .nav a:hover {
   border-color: rgba(141, 62, 33, 0.35);
   background: rgba(255, 255, 255, 0.72);
+}
+
+.page-switcher {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.page-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.page-toggle.active {
+  background: var(--accent-deep);
+  color: #fff;
 }
 
 .main {
@@ -378,6 +405,186 @@ li + li {
   letter-spacing: -0.02em;
 }
 
+.todo-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.todo-card {
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow);
+}
+
+.todo-meta {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(51, 39, 20, 0.08);
+}
+
+.todo-meta h4 {
+  margin: 0;
+}
+
+.todo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(217, 105, 65, 0.1);
+  color: var(--accent-deep);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.todo-table {
+  display: grid;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.todo-group {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.todo-group-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: start;
+  padding: 18px 18px 16px;
+  background: rgba(255, 250, 245, 0.9);
+  border-bottom: 1px solid rgba(51, 39, 20, 0.08);
+}
+
+.todo-group-head h4 {
+  margin: 0 0 8px;
+}
+
+.todo-group-head p {
+  margin: 0;
+  color: #473f35;
+  line-height: 1.5;
+  max-width: 760px;
+}
+
+.todo-subtable {
+  display: grid;
+  grid-template-columns: 2fr 1fr 0.9fr;
+}
+
+.todo-table-head {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  background: rgba(217, 105, 65, 0.08);
+  border-right: 1px solid rgba(51, 39, 20, 0.08);
+}
+
+.todo-table-head:last-child {
+  border-right: 0;
+}
+
+.todo-table-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 2fr 1fr 0.9fr;
+  border-top: 1px solid rgba(51, 39, 20, 0.08);
+}
+
+.todo-table-cell {
+  padding: 14px 16px;
+  color: #473f35;
+  line-height: 1.5;
+  border-right: 1px solid rgba(51, 39, 20, 0.06);
+}
+
+.todo-table-row .todo-table-cell:last-child {
+  border-right: 0;
+}
+
+.todo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.filter-field {
+  display: grid;
+  gap: 6px;
+  min-width: 240px;
+}
+
+.filter-field span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+.filter-field select {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink);
+  padding: 12px 14px;
+  font: inherit;
+}
+
+.recommendation-stack {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.recommendation-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 18px;
+  align-items: start;
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow);
+}
+
+.recommendation-title h4 {
+  margin: 0;
+}
+
+.recommendation-points {
+  margin: 0;
+}
+
+.recommendation-points li {
+  color: #473f35;
+  line-height: 1.55;
+}
+
 .article-tag {
   margin: 0 0 10px;
   color: var(--accent-deep);
@@ -444,8 +651,46 @@ li + li {
   }
 
   .grid.cols-3,
-  .initiative .columns {
+  .initiative .columns,
+  .todo-grid {
     grid-template-columns: 1fr;
+  }
+
+  .recommendation-row {
+    grid-template-columns: 1fr;
+  }
+
+  .page-switcher {
+    display: flex;
+    width: 100%;
+  }
+
+  .page-toggle {
+    flex: 1;
+    text-align: center;
+  }
+
+  .todo-table,
+  .todo-subtable,
+  .todo-table-row {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-group-head {
+    display: grid;
+  }
+
+  .todo-table-head {
+    display: none;
+  }
+
+  .todo-table-cell {
+    border-right: 0;
+    border-bottom: 1px solid rgba(51, 39, 20, 0.06);
+  }
+
+  .todo-table-row .todo-table-cell:last-child {
+    border-bottom: 0;
   }
 }
 
@@ -478,4 +723,5 @@ li + li {
   .section-head p {
     margin-top: 8px;
   }
+
 }
